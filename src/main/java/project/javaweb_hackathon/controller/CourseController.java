@@ -94,7 +94,7 @@ public class CourseController {
             valid = false;
         }
         if (course.getDuration() <= 0 || course.getDuration() >= 500) {
-            model.addAttribute("durationError", "Thời lượng khóa học phải từ 1 đến 499 giờ");
+            model.addAttribute("durationError", "Thời lượng khóa học phải từ 1 đến 500 giờ");
             valid = false;
         }
         return valid;
