@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${editMode} ? 'Sửa Khóa Học' : 'Thêm Khóa Học'">Thêm Khóa Học</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 th:text="${editMode} ? '️Sửa Khóa Học' : 'Thêm Khóa Học'">Thêm Khóa Học</h1>
+        </div>
+
+        <form th:object="${course}"
+              th:action="${editMode} ? @{/courses/edit/{id}(id=${course.id})} : @{/courses/add}"
+              method="post">
+            <div class="form-group">
+                <label for="courseName">Tên Khóa Học <span style="color: #dc3545;">*</span></label>
+                <input type="text"
+                       id="courseName"
+                       th:field="*{courseName}"
+                       placeholder="Nhập tên khóa học"
+                       maxlength="100">
+                <p class="form-hint">Tên phải có từ 5 đến 100 ký tự</p>
+                <span th:if="${nameError}" class="error-message" th:text="${nameError}">Lỗi tên khóa học</span>
+            </div>
+
+            <!-- Instructor -->
+            <div class="form-group">
+                <label for="instructor">Giảng Viên <span style="color: #dc3545;">*</span></label>
+                <input type="text"
+                       id="instructor"
+                       th:field="*{instructor}"
+                       placeholder="Nhập tên giảng viên">
+                <p class="form-hint">Không được để trống</p>
+                <span th:if="${instructorError}" class="error-message" th:text="${instructorError}">Lỗi giảng viên</span>
+            </div>
+
+
+            <div class="form-group">
+                <label for="duration">Thời Lượng (giờ) <span style="color: #dc3545;">*</span></label>
+                <input type="number"
+                       id="duration"
+                       th:field="*{duration}"
+                       placeholder="Nhập thời lượng khóa học"
+                       min="1"
+                       max="499">
+                <p class="form-hint">Phải từ 1 đến 500 giờ</p>
+                <span th:if="${durationError}" class="error-message" th:text="${durationError}">Lỗi thời lượng</span>
+            </div>
+
+            <div class="form-group">
+                <label for="thumbnail">Hình Ảnh Đại Diện</label>
+                <input type="text"
+                       id="thumbnail"
+                       th:field="*{thumbnail}"
+                       placeholder="Nhập tên file hình ảnh">
+                <p class="form-hint">Ví dụ: course_thumbnail.jpg</p>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" th:text="${editMode} ? ' Cập Nhật' : ' Thêm Mới'">Thêm Mới</button>
+                <a href="/courses" class="btn-cancel">Hủy</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

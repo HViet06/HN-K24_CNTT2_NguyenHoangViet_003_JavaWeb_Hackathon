@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Khóa Học</title>
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Quản lý Khóa Học</h1>
+            <a href="/courses/add" class="btn-add">+ Thêm Khóa Học</a>
+        </div>
+        <div th:if="${courses.isEmpty()}" class="empty-message">
+            <p>Không có khóa học nào. Hãy thêm khóa học mới bằng cách nhấn nút "Thêm Khóa Học"</p>
+        </div>
+        <div th:if="${!courses.isEmpty()}" class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tên Khóa Học</th>
+                        <th>Giảng Viên</th>
+                        <th>Thời Lượng (giờ)</th>
+                        <th>Thumbnail</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="course, iter : ${courses}">
+                        <td th:text="${iter.count}">1</td>
+                        <td th:text="${course.courseName}">Java Programming</td>
+                        <td th:text="${course.instructor}">John Doe</td>
+                        <td th:text="${course.duration}">40</td>
+                        <td th:text="${course.thumbnail}">java_thumbnail.jpg</td>
+                        <td>
+                            <div class="action-buttons">
+                                <a th:href="@{/courses/edit/{id}(id=${course.id})}" class="btn-edit">Sửa</a>
+                                <a th:href="@{/courses/delete/{id}(id=${course.id})}" class="btn-delete" onclick="return confirm('Bạn có chắc chắn muốn xóa khóa học này?')">Xóa</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
